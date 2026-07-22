@@ -4,3 +4,5 @@
 .assetsignore
 docs
 Docs
+*.mp4
+Assets/*.mp4

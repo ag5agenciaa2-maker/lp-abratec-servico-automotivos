@@ -23,6 +23,10 @@ function setupNavbar() {
   const mobileMenuOverlay = document.getElementById("mobile-menu-overlay");
   const mobileMenuDrawer = document.getElementById("mobile-menu-drawer");
   const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+  const line1 = document.getElementById("ham-line-1");
+  const line2 = document.getElementById("ham-line-2");
+  const line3 = document.getElementById("ham-line-3");
+  const wrapper = document.getElementById("hamburger-icon-wrapper");
 
   // Sticky Shrink Scroll Effect: navbar becomes a floating glass island once scrolled
   window.addEventListener("scroll", () => {
@@ -37,36 +41,103 @@ function setupNavbar() {
         island.classList.remove("bg-[#0C0C14]/80", "backdrop-blur-xl", "border-white/10", "shadow-2xl", "shadow-black/40");
       }
     }
+    highlightActiveNav();
   });
 
-  // Mobile Menu Drawer Toggles
+  // Icon Morph Animation Toggle (Hambúrguer -> X)
+  const setHamburgerMorph = (isOpen) => {
+    if (!line1 || !line2 || !line3) return;
+    if (isOpen) {
+      line1.style.transform = "translateY(7px) rotate(45deg)";
+      line2.style.opacity = "0";
+      line2.style.transform = "scaleX(0)";
+      line3.style.transform = "translateY(-7px) rotate(-45deg)";
+      if (wrapper) wrapper.style.transform = "rotate(90deg)";
+    } else {
+      line1.style.transform = "none";
+      line2.style.opacity = "1";
+      line2.style.transform = "none";
+      line3.style.transform = "none";
+      if (wrapper) wrapper.style.transform = "none";
+    }
+  };
+
+  // Mobile Menu Drawer Toggles with Staggered Cascading Links
   const openMobileMenu = () => {
     if (mobileMenuOverlay && mobileMenuDrawer) {
+      setHamburgerMorph(true);
       mobileMenuOverlay.classList.remove("opacity-0", "pointer-events-none");
       mobileMenuOverlay.classList.add("opacity-100", "pointer-events-auto");
       mobileMenuDrawer.classList.remove("translate-x-full");
       mobileMenuDrawer.classList.add("translate-x-0");
       document.body.classList.add("overflow-hidden");
+
+      // Cascading Link Entrance Animation
+      mobileNavLinks.forEach((link, idx) => {
+        link.style.transitionDelay = `${idx * 50 + 100}ms`;
+        link.style.opacity = "1";
+        link.style.transform = "translateX(0)";
+      });
     }
   };
 
   const closeMobileMenu = () => {
     if (mobileMenuOverlay && mobileMenuDrawer) {
+      setHamburgerMorph(false);
       mobileMenuOverlay.classList.remove("opacity-100", "pointer-events-auto");
       mobileMenuOverlay.classList.add("opacity-0", "pointer-events-none");
-      mobileMenuDrawer.classList.remove("translate-x-0", "translate-x-full");
+      mobileMenuDrawer.classList.remove("translate-x-0");
       mobileMenuDrawer.classList.add("translate-x-full");
       document.body.classList.remove("overflow-hidden");
+
+      mobileNavLinks.forEach((link) => {
+        link.style.transitionDelay = "0ms";
+      });
     }
   };
 
-  if (btnMobileMenu) btnMobileMenu.addEventListener("click", openMobileMenu);
+  if (btnMobileMenu) btnMobileMenu.addEventListener("click", () => {
+    if (mobileMenuDrawer && mobileMenuDrawer.classList.contains("translate-x-0")) {
+      closeMobileMenu();
+    } else {
+      openMobileMenu();
+    }
+  });
+
   if (btnCloseMobile) btnCloseMobile.addEventListener("click", closeMobileMenu);
   if (mobileMenuOverlay) mobileMenuOverlay.addEventListener("click", closeMobileMenu);
 
   mobileNavLinks.forEach((link) => {
     link.addEventListener("click", closeMobileMenu);
   });
+
+  // Highlight Active Section (Scroll Spy)
+  function highlightActiveNav() {
+    const sections = document.querySelectorAll("section[id]");
+    const scrollY = window.scrollY;
+
+    sections.forEach((current) => {
+      const sectionHeight = current.offsetHeight;
+      const sectionTop = current.offsetTop - 150;
+      const sectionId = current.getAttribute("id");
+
+      if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+        document.querySelectorAll(`header nav a[href*='${sectionId}']`).forEach((a) => {
+          a.classList.add("text-[#08B8E8]", "bg-white/5");
+        });
+        document.querySelectorAll(`.mobile-nav-link[href*='${sectionId}']`).forEach((a) => {
+          a.classList.add("border-[#08B8E8]/40", "bg-white/[0.08]");
+        });
+      } else {
+        document.querySelectorAll(`header nav a[href*='${sectionId}']`).forEach((a) => {
+          a.classList.remove("text-[#08B8E8]", "bg-white/5");
+        });
+        document.querySelectorAll(`.mobile-nav-link[href*='${sectionId}']`).forEach((a) => {
+          a.classList.remove("border-[#08B8E8]/40", "bg-white/[0.08]");
+        });
+      }
+    });
+  }
 }
 
 /* ==========================================
