@@ -10,14 +10,14 @@ Fundação: 2011
 
 ## Serviços
 
-- [Mecânica em Geral](https://lp-abratec-servico-automotivos.pages.dev/#servicos): Freios, troca de embreagem, motor, câmbio automático, correias, troca de óleo e filtro.
-- [Direção Hidráulica](https://lp-abratec-servico-automotivos.pages.dev/#servicos): Troca de caixa de direção e reparos em bombas hidráulicas.
-- [Elétrica Automotiva](https://lp-abratec-servico-automotivos.pages.dev/#servicos): Iluminação, motor de arranque, troca de bateria, conserto de alternador.
-- [Injeção Eletrônica](https://lp-abratec-servico-automotivos.pages.dev/#servicos): Limpeza de TBI e bico injetor, scanner do sistema, troca de cabo, vela e filtros.
-- [Ar Condicionado](https://lp-abratec-servico-automotivos.pages.dev/#servicos): Reparos, carga de gás, higienização, troca de filtros e revisão.
-- [Arrefecimento](https://lp-abratec-servico-automotivos.pages.dev/#servicos): Limpeza do sistema, reparo de vazamentos e troca de bomba d'água, mangueiras e radiador.
-- [Suspensão](https://lp-abratec-servico-automotivos.pages.dev/#servicos): Troca de amortecedores, kit amortecedor, mola, bucha, pivô e ponteira.
-- [Retífica de Motor](https://lp-abratec-servico-automotivos.pages.dev/#servicos): Retífica completa em parceria com a Retífica Usimaxx.
+- [Mecânica em Geral](http://www.abratec.ag5agencia.site/#servicos): Freios, troca de embreagem, motor, câmbio automático, correias, troca de óleo e filtro.
+- [Direção Hidráulica](http://www.abratec.ag5agencia.site/#servicos): Troca de caixa de direção e reparos em bombas hidráulicas.
+- [Elétrica Automotiva](http://www.abratec.ag5agencia.site/#servicos): Iluminação, motor de arranque, troca de bateria, conserto de alternador.
+- [Injeção Eletrônica](http://www.abratec.ag5agencia.site/#servicos): Limpeza de TBI e bico injetor, scanner do sistema, troca de cabo, vela e filtros.
+- [Ar Condicionado](http://www.abratec.ag5agencia.site/#servicos): Reparos, carga de gás, higienização, troca de filtros e revisão.
+- [Arrefecimento](http://www.abratec.ag5agencia.site/#servicos): Limpeza do sistema, reparo de vazamentos e troca de bomba d'água, mangueiras e radiador.
+- [Suspensão](http://www.abratec.ag5agencia.site/#servicos): Troca de amortecedores, kit amortecedor, mola, bucha, pivô e ponteira.
+- [Retífica de Motor](http://www.abratec.ag5agencia.site/#servicos): Retífica completa em parceria com a Retífica Usimaxx.
 
 ## Diferenciais
 

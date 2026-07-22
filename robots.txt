@@ -1,4 +1,4 @@
-# LLMs: https://lp-abratec-servico-automotivos.pages.dev/llms.txt
+# LLMs: http://www.abratec.ag5agencia.site/llms.txt
 User-agent: *
 Allow: /
 Disallow: /Docs/
@@ -19,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://lp-abratec-servico-automotivos.pages.dev/sitemap.xml
+Sitemap: http://www.abratec.ag5agencia.site/sitemap.xml
