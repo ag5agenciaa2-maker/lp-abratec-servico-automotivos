@@ -29,20 +29,27 @@ function setupNavbar() {
   const wrapper = document.getElementById("hamburger-icon-wrapper");
 
   // Sticky Shrink Scroll Effect: navbar becomes a floating glass island once scrolled
+  // PageSpeed fix: rAF batching evita forced reflow (scrollY lido e classes escritas no mesmo frame)
+  let scrollRafPending = false;
   window.addEventListener("scroll", () => {
-    if (header && island) {
-      if (window.scrollY > 50) {
-        header.classList.add("py-3");
-        header.classList.remove("py-5");
-        island.classList.add("bg-[#0C0C14]/80", "backdrop-blur-xl", "border-white/10", "shadow-2xl", "shadow-black/40");
-      } else {
-        header.classList.remove("py-3");
-        header.classList.add("py-5");
-        island.classList.remove("bg-[#0C0C14]/80", "backdrop-blur-xl", "border-white/10", "shadow-2xl", "shadow-black/40");
+    if (scrollRafPending) return;
+    scrollRafPending = true;
+    requestAnimationFrame(() => {
+      scrollRafPending = false;
+      if (header && island) {
+        if (window.scrollY > 50) {
+          header.classList.add("py-3");
+          header.classList.remove("py-5");
+          island.classList.add("bg-[#0C0C14]/80", "backdrop-blur-xl", "border-white/10", "shadow-2xl", "shadow-black/40");
+        } else {
+          header.classList.remove("py-3");
+          header.classList.add("py-5");
+          island.classList.remove("bg-[#0C0C14]/80", "backdrop-blur-xl", "border-white/10", "shadow-2xl", "shadow-black/40");
+        }
       }
-    }
-    highlightActiveNav();
-  });
+      highlightActiveNav();
+    });
+  }, { passive: true });
 
   // Icon Morph Animation Toggle (Hambúrguer -> X)
   const setHamburgerMorph = (isOpen) => {

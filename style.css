@@ -12,6 +12,11 @@
   --color-ice: #F2F4F8;
 }
 
+/* PageSpeed fix: classe reutilizável para travar scroll em modais, evita forced reflow de body.style.overflow inline */
+body.no-scroll {
+  overflow: hidden;
+}
+
 @layer base {
   body {
     background-color: var(--color-dark-base);
