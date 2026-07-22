@@ -1,4 +1,22 @@
+# LLMs: https://lp-abratec-servico-automotivos.pages.dev/llms.txt
 User-agent: *
 Allow: /
 Disallow: /Docs/
 Disallow: /docs/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://lp-abratec-servico-automotivos.pages.dev/sitemap.xml
